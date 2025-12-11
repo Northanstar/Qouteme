@@ -1,35 +1,45 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { StyleSheet } from 'react-native'
+import React from 'react'
+import { Tabs } from 'expo-router'
+import Tabbar from '@/components/ui/Tabbar'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+const _layout = () => {
+    return (
+        <Tabs
+            tabBar={props => <Tabbar {...props} />}
+        >
+            <Tabs.Screen
+                name="index"
+                options={{
+                    title: "Home",
+                    headerShown: false,
+                }}
+            />
+            <Tabs.Screen
+                name="Search"
+                options={{
+                    title: "Search",
+                    headerShown: false,
+                }}
+            />
+            <Tabs.Screen
+                name="wallpaper"
+                options={{
+                    title: "Wallpaper",
+                    headerShown: false,
+                }}
+            />
+            <Tabs.Screen
+                name="Setting"
+                options={{
+                    title: "Setting",
+                    headerShown: false,
+                }}
+            />
+        </Tabs>
+    )
 }
+
+export default _layout
+
+const styles = StyleSheet.create({})
